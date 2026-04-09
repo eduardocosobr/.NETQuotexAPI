@@ -1,4 +1,4 @@
-﻿using QuotexAPI.Enum;
+using QuotexAPI.Enum;
 using Serilog;
 using System;
 using System.Net.WebSockets;
@@ -205,8 +205,7 @@ namespace QuotexAPI.WebSocket
             ClientWebsocket = new WebsocketClient(URL, Factory)
             {
                 Name = this.Name,
-                ReconnectTimeout = TimeSpan.FromSeconds(30),
-                ErrorReconnectTimeout = TimeSpan.FromSeconds(30)
+                ReconnectTimeout = TimeSpan.FromSeconds(30)
             };
             ClientWebsocket.ReconnectionHappened.Subscribe(info =>
                 Log.Information($"Reconnection happened " + Name + $", Type: {info.Type}, URL: {ClientWebsocket.Url}"));
